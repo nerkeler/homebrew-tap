@@ -1,6 +1,6 @@
 cask "account-native" do
   version "1.0.0"
-  sha256 "50c9666401721edf20c8a73f0ef926ea6b94833eab1715a9969a1c0ea77024ef"
+  sha256 "05668651f385b0116acf32cbfc2b1222641560e2dafaaf13cb22d72698de7c9f"
 
   url "https://github.com/nerkeler/account-native/releases/download/v#{version}/Account-Native-arm64.dmg"
   name "Account Native"
