@@ -7,15 +7,15 @@ cask "account-native" do
   desc "Native offline-first password manager for Apple Silicon macOS"
   homepage "https://github.com/nerkeler/account-native"
 
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
   depends_on arch: :arm64
 
   app "Account Native.app"
 
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/Account Native.app"],
-                   must_succeed: false
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args: ["-dr", "com.apple.quarantine", "{{appdir}}/Account Native.app"],
+        must_succeed: false
   end
 
   zap trash: [
