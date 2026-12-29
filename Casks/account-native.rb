@@ -12,17 +12,21 @@ cask "account-native" do
 
   app "Account Native.app"
 
+  postflight do
+    system_command "/usr/bin/xattr",
+                   args: ["-dr", "com.apple.quarantine", "#{appdir}/Account Native.app"],
+                   must_succeed: false
+  end
+
   zap trash: [
     "~/Library/Application Support/AccountNative/preferences.json",
     "~/Library/Application Support/AccountNative/identity-labels.json",
+    "~/Library/Application Support/AccountNative/identity-profiles.json",
   ]
 
   caveats <<~EOS
     Account Native is an open-source ad-hoc signed build (not Apple notarized).
-    Install with `--no-quarantine` to avoid macOS Gatekeeper blocking the first launch:
-      brew install --cask --no-quarantine nerkeler/tap/account-native
-
-    If already installed without `--no-quarantine`, run once:
+    If macOS Gatekeeper blocks the first launch, run once:
       xattr -cr "/Applications/Account Native.app"
   EOS
 end
